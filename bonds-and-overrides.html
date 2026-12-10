@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonds and Overrides Explained</title>
+<meta name="description" content="Plain-language voter guide to school bonds and overrides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Syne:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#141F3F;--blue:#3D63CC;--orange:#FF5628;--white:#FFFFFF;--pad:clamp(20px,5vw,64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--white);font-family:'Work Sans',system-ui,sans-serif}
+a{color:var(--orange)}a:hover{color:var(--white)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.frame{max-width:1280px;margin:0 auto;padding:clamp(12px,3vw,40px)}
+.panel{background:var(--blue);display:flex;flex-direction:column}
+.display{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;font-size:clamp(44px,7vw,88px)}
+.syne{font-family:'Syne',system-ui,sans-serif}
+.stars{display:flex;gap:14px}
+.stars svg{width:28px;height:28px}
+.stars.big{gap:clamp(12px,3vw,34px)}
+.stars.big svg{width:40px;height:40px}
+/* top bar */
+.topbar{padding:20px var(--pad);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;background:var(--navy)}
+.brand{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.topbar nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.topbar nav a{color:var(--white);text-decoration:none}
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) var(--pad) clamp(48px,7vw,88px);display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.hero h1{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(64px,13vw,168px);line-height:.95;color:var(--orange);text-transform:uppercase;max-width:9ch}
+.hero .lede{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,24px);line-height:1.45;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;text-decoration:none;padding:14px 26px;min-height:44px;display:inline-block}
+.btn.solid{background:var(--orange);color:var(--navy)}
+.btn.line{border:3px solid var(--navy);color:var(--navy);padding:11px 26px}
+/* basics */
+.basics{padding:clamp(24px,5vw,64px) var(--pad);display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,64px);justify-content:center}
+.col{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.col .label{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(44px,6vw,72px);color:var(--navy);text-transform:uppercase;line-height:1}
+.card{background:var(--navy);padding:28px;display:flex;flex-direction:column;gap:14px;text-align:center;width:100%}
+.card h2{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;line-height:1.25;color:var(--orange)}
+.card p{font-size:18px;line-height:1.6}
+/* analogy */
+.analogy-wrap{padding:8px var(--pad) clamp(24px,5vw,56px)}
+.analogy{border:3px solid var(--navy);padding:28px;display:flex;flex-wrap:wrap;gap:16px 40px}
+.analogy p{flex:1 1 300px;min-width:0;font-family:'Syne',sans-serif;font-weight:700;font-size:19px;line-height:1.5}
+.analogy span{color:var(--navy);text-transform:uppercase}
+/* dark sections */
+.dark{padding:clamp(24px,5vw,56px) var(--pad);display:flex;flex-direction:column;gap:24px;background:var(--navy)}
+.dark h2{color:var(--orange)}
+.row{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0;border-top:2px solid var(--blue)}
+.row .k{flex:1 1 170px;min-width:0;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;text-transform:uppercase}
+.row .v{flex:2 1 240px;min-width:0;font-size:17px;line-height:1.5}
+.row .v b{font-family:'Syne',sans-serif;font-weight:800;color:var(--orange)}
+.az{background:var(--orange);color:var(--navy);padding:28px;display:flex;flex-direction:column;gap:12px}
+.az h3{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase}
+.az p{font-size:18px;line-height:1.6;max-width:72ch;font-weight:500}
+/* light sections */
+.light{padding:clamp(32px,5vw,64px) var(--pad);display:flex;flex-direction:column;gap:20px}
+.light h2{color:var(--navy)}
+.light .two{display:flex;flex-wrap:wrap;gap:24px}
+.light .two p{flex:1 1 360px;min-width:0;font-size:19px;line-height:1.6;font-weight:500}
+/* quiz */
+.q{border:3px solid var(--blue);padding:24px 28px;display:flex;flex-direction:column;gap:16px}
+.q .t{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;line-height:1.35}
+.q .opts{display:flex;flex-wrap:wrap;gap:12px}
+.q button{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;text-transform:uppercase;padding:12px 28px;min-height:44px;cursor:pointer;background:var(--navy);color:var(--white);border:3px solid var(--white)}
+.q button.right{background:var(--orange);color:var(--navy);border-color:var(--orange)}
+.q button.wrong{border-style:dashed}
+.q .fb{font-size:17px;line-height:1.5;padding:12px 16px;background:var(--blue)}
+.score{background:var(--orange);color:var(--navy);padding:24px 28px;font-family:'Syne',sans-serif;font-size:20px;font-weight:800}
+[hidden]{display:none!important}
+/* questions */
+.qs{display:flex;flex-wrap:wrap;gap:16px}
+.qs div{flex:1 1 460px;min-width:0;background:var(--navy);padding:20px 24px;display:flex;gap:16px;align-items:center}
+.qs i{flex:0 0 40px;height:40px;background:var(--orange);color:var(--navy);font-style:normal;font-family:'Syne',sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qs span{font-size:18px;line-height:1.5;min-width:0}
+/* facts */
+.facts{display:flex;flex-wrap:wrap;gap:24px}
+.facts div{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.facts strong{font-family:'Syne',sans-serif;font-size:19px;text-transform:uppercase}
+.facts span{font-size:17px;line-height:1.5}
+/* footer */
+footer{padding:32px var(--pad) 40px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;color:var(--navy);font-weight:600}
+footer .brand{font-size:20px}
+footer a{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><polygon points="12,1 15,9 23,9 17,14 19,22 12,17.5 5,22 7,14 1,9 9,9" fill="#141F3F"/></symbol>
+</svg>
+
+<div class="frame">
+<div class="panel">
+
+  <div class="topbar">
+    <div class="brand">[CAMPAIGN NAME]</div>
+    <nav>
+      <a href="#basics">Basics</a>
+      <a href="#compare">Side by side</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#ask">Before you vote</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="stars big" aria-hidden="true">
+      <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+    </div>
+    <h1>Don't guess at the polls.</h1>
+    <p class="lede">School bonds and overrides sit on your ballot with no explanation. Here is what each one means, in plain words. We won't tell you how to vote.</p>
+    <div class="btns">
+      <a class="btn solid" href="#basics">Learn the difference</a>
+      <a class="btn line" href="#quiz">Take the quiz</a>
+    </div>
+  </header>
+
+  <section id="basics" class="basics">
+    <div class="col">
+      <div class="label">Bond</div>
+      <div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+      <div class="card">
+        <h2>A loan the community takes out together.</h2>
+        <p>The district borrows money now by selling bonds. Voters approve the loan, and local property taxes pay it back, with interest, over many years.</p>
+        <p><strong>Pays for:</strong> new schools, repairs, land, buses, furniture, technology.</p>
+        <p><strong>Cannot pay for:</strong> salaries, benefits or other everyday costs.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="label">Override</div>
+      <div class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+      <div class="card">
+        <h2>Extra room to spend, beyond the state limit.</h2>
+        <p>The state caps what a district can budget each year. When voters approve an override, property taxes rise past that usual limit to pay for ongoing, everyday expenses. No loan is involved.</p>
+        <p><strong>Pays for:</strong> teacher and staff pay, supplies, utilities, insurance, programs.</p>
+        <p><strong>Not used for:</strong> buying or building facilities.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="analogy-wrap">
+    <div class="analogy">
+      <p><span>At home:</span> a bond is a mortgage to replace the roof. One big project, paid off over years.</p>
+      <p><span>At home:</span> an override is raising the monthly budget for groceries and utilities. Ongoing costs, no loan.</p>
+    </div>
+  </div>
+
+  <section id="compare" class="dark">
+    <h2 class="display">Side by side</h2>
+    <div>
+      <div class="row"><div class="k">What it is</div><div class="v"><b>Bond:</b> A loan, repaid with interest.</div><div class="v"><b>Override:</b> Permission to spend above the state budget limit.</div></div>
+      <div class="row"><div class="k">What it pays for</div><div class="v"><b>Bond:</b> Buildings, land, buses, equipment, technology.</div><div class="v"><b>Override:</b> Salaries, supplies, utilities, insurance, programs.</div></div>
+      <div class="row"><div class="k">Does the district borrow?</div><div class="v"><b>Bond:</b> Yes.</div><div class="v"><b>Override:</b> No.</div></div>
+      <div class="row"><div class="k">How it is paid</div><div class="v"><b>Bond:</b> Local property taxes, until the debt is repaid.</div><div class="v"><b>Override:</b> Local property taxes, for a set term.</div></div>
+      <div class="row"><div class="k">How long it lasts</div><div class="v"><b>Bond:</b> Years, until the loan is paid off.</div><div class="v"><b>Override:</b> A limited term set by state law, then voters decide on renewal.</div></div>
+      <div class="row"><div class="k">Who decides</div><div class="v"><b>Bond:</b> Voters in the school district.</div><div class="v"><b>Override:</b> Voters in the school district.</div></div>
+    </div>
+    <div class="az">
+      <h3>If you vote in Arizona</h3>
+      <p>A maintenance and operations (M&amp;O) override can raise a district's operating budget by up to 15 percent of its revenue control limit. A capital override, also called a District Additional Assistance override, is capped at 10 percent and pays for equipment and other capital needs. Bond money cannot be used for salaries and benefits. Other states have different rules, so check your own district's ballot materials.</p>
+    </div>
+  </section>
+
+  <section class="light">
+    <h2 class="display">What happens next</h2>
+    <div class="two">
+      <p><strong>If a bond passes,</strong> the district can borrow for the projects listed in the measure, and property owners in the district repay the loan through taxes over time. If it fails, the district cannot borrow for those projects and may delay, shrink or fund them another way.</p>
+      <p><strong>If an override passes,</strong> the operating budget can grow above the state limit for a set number of years. If it fails, or an existing one is not renewed, the district budgets within the state limit and decides what to change.</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="dark">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 class="display">Bond or override?</h2>
+      <p style="font-size:19px;line-height:1.6;max-width:60ch">Pick the measure that would normally pay for each item.</p>
+    </div>
+    <div id="quiz-list" style="display:flex;flex-direction:column;gap:16px"></div>
+    <div id="score" class="score" hidden></div>
+  </section>
+
+  <section id="ask" class="light">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 class="display">Ask these before you vote</h2>
+      <p style="font-size:19px;line-height:1.6;max-width:60ch;font-weight:500">Whatever you decide, these eight questions help you read any bond or override on your ballot.</p>
+    </div>
+    <div class="qs">
+      <div><i>1</i><span>Is this a bond or an override?</span></div>
+      <div><i>2</i><span>What exactly will the money pay for?</span></div>
+      <div><i>3</i><span>Is this a new tax, or a renewal of one I already pay?</span></div>
+      <div><i>4</i><span>What is the estimated yearly cost for a home like mine?</span></div>
+      <div><i>5</i><span>How many years will it last?</span></div>
+      <div><i>6</i><span>Where can I read the full project list or budget?</span></div>
+      <div><i>7</i><span>How did the district spend money from earlier measures?</span></div>
+      <div><i>8</i><span>What happens to the district if it passes, and if it does not?</span></div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <h2 class="display">Where to find the facts</h2>
+    <div class="facts">
+      <div><strong>Your county elections office</strong><span>Sample ballots, polling places and registration status. [COUNTY ELECTIONS LINK]</span></div>
+      <div><strong>Your school district's website</strong><span>The full project list, budget and estimated tax impact. [DISTRICT LINK]</span></div>
+      <div><strong>The voter pamphlet</strong><span>Mailed before the election, with arguments for and against. Next election: [ELECTION DATE].</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand">[CAMPAIGN NAME]</div>
+    <div>Contact: [EMAIL ADDRESS]. This campaign explains how bonds and overrides work. It does not endorse any candidate, party or ballot measure.</div>
+    <div>[PAID FOR BY / DISCLAIMER LINE REQUIRED IN YOUR STATE]</div>
+    <div>Sources: <a href="https://educationforwardarizona.org/wp-content/uploads/2022/06/Bonds-and-Overrides-Infographic.pdf">Education Forward Arizona infographic</a>; Arizona Association of School Business Officials, as reported by <a href="https://www.yourvalley.net/stories/arizona-school-overrides-and-bonds-what-voters-need-to-know,715288">Your Valley</a>; district FAQs from <a href="https://www.peoriaunified.org/election">Peoria Unified</a> and <a href="https://www.fusd1.org/Page/19576">Flagstaff Unified</a>.</div>
+  </footer>
+
+</div>
+</div>
+
+<script>
+(function () {
+  var scenarios = [
+    { text: 'Replace the roof on an elementary school.', answer: 'bond', explain: 'A roof is a one-time building project, which a bond can pay for.' },
+    { text: 'Keep teacher and staff salaries competitive.', answer: 'override', explain: 'Salaries are an everyday cost. An M&O override covers those; bond money cannot.' },
+    { text: "Pay the district's electric and water bills.", answer: 'override', explain: 'Utilities are operating costs, the kind an M&O override funds.' },
+    { text: 'Build a new middle school.', answer: 'bond', explain: 'New buildings and land are the classic use of a bond.' }
+  ];
+  var list = document.getElementById('quiz-list');
+  var scoreEl = document.getElementById('score');
+  var score = 0, done = 0;
+
+  scenarios.forEach(function (s) {
+    var box = document.createElement('div');
+    box.className = 'q';
+    var t = document.createElement('div');
+    t.className = 't';
+    t.textContent = s.text;
+    var opts = document.createElement('div');
+    opts.className = 'opts';
+    var fb = document.createElement('div');
+    fb.className = 'fb';
+    fb.hidden = true;
+    fb.setAttribute('aria-live', 'polite');
+    var buttons = {};
+
+    ['bond', 'override'].forEach(function (val) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = val === 'bond' ? 'Bond' : 'Override';
+      buttons[val] = b;
+      b.addEventListener('click', function () {
+        if (box.dataset.answered) return;
+        box.dataset.answered = '1';
+        var right = val === s.answer;
+        buttons[s.answer].className = 'right';
+        if (!right) b.className = 'wrong';
+        fb.innerHTML = '';
+        var strong = document.createElement('strong');
+        strong.textContent = right ? 'Correct. ' : 'Not quite. ';
+        fb.appendChild(strong);
+        fb.appendChild(document.createTextNode(s.explain));
+        fb.hidden = false;
+        done++;
+        if (right) score++;
+        if (done === scenarios.length) {
+          scoreEl.textContent = 'You got ' + score + ' of ' + scenarios.length + '. Share this page with someone who skips the bottom of the ballot.';
+          scoreEl.hidden = false;
+        }
+      });
+      opts.appendChild(b);
+    });
+
+    box.appendChild(t);
+    box.appendChild(opts);
+    box.appendChild(fb);
+    list.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
